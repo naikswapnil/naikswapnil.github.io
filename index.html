@@ -134,7 +134,45 @@ h2{margin:0 0 12px;font:800 clamp(42px,7vw,78px)/.95 var(--display);letter-spaci
 .big{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font:800 clamp(20px,4vw,44px)/1.2 var(--display);letter-spacing:-.05em;text-decoration:none;border-bottom:2px solid var(--orange);transition:color .2s,gap .2s}
 .big:hover{color:var(--orange);gap:18px}
 .note{min-height:24px;margin:14px 0 0;color:var(--violet);font:500 13px/1.4 var(--mono)}
+/* footer */
+.foot{position:relative;overflow:hidden;width:min(calc(100% - 40px),1120px);margin:0 auto calc(24px + env(safe-area-inset-bottom,0px));padding:clamp(28px,5vw,52px) clamp(22px,4vw,48px) 22px;border:1px solid var(--line);border-radius:32px;background:var(--surface);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 12px 40px rgba(20,22,29,.08)}
+.foot::before,.foot::after{content:"";position:absolute;width:26rem;height:26rem;border-radius:50%;pointer-events:none;z-index:0;filter:blur(10px)}
+.foot::before{right:-8rem;top:-12rem;background:radial-gradient(circle,var(--glow),transparent 68%)}
+.foot::after{left:-10rem;bottom:-14rem;background:radial-gradient(circle,color-mix(in srgb,var(--violet) 22%,transparent),transparent 68%)}
+.foot>*{position:relative;z-index:1}
+/* footer */
+.foot{position:relative;overflow:hidden;width:100%;margin:0;padding:clamp(36px,5vw,60px) 0 calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface);backdrop-filter:blur(18px) saturate(140%)}
+.foot::before,.foot::after{content:"";position:absolute;width:26rem;height:26rem;border-radius:50%;pointer-events:none;z-index:0;filter:blur(10px)}
+.foot::before{right:-8rem;top:-12rem;background:radial-gradient(circle,var(--glow),transparent 68%)}
+.foot::after{left:-10rem;bottom:-14rem;background:radial-gradient(circle,color-mix(in srgb,var(--violet) 22%,transparent),transparent 68%)}
+.f-in{position:relative;z-index:1;width:min(calc(100% - 40px),1120px);margin:0 auto}
+.f-in{width:min(calc(100% - 28px),1120px)}
+.f-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.f-cta h2{margin:0;max-width:640px;font:800 clamp(30px,5vw,56px)/1 var(--display);letter-spacing:-.05em}
+.f-cta h2 em{font-style:normal;background:linear-gradient(90deg,var(--orange),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-status{display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-solid);font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.f-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 20%,transparent);animation:pulse 2s ease-in-out infinite}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;padding:36px 0}
+.f-brand .logo{display:inline-block;font-size:22px}
+.f-brand p{max-width:300px;margin:14px 0 0;color:var(--muted);font-size:14px}
+.f-col h3{margin:0 0 14px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.f-col ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.f-col a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:5px 0;font:700 14px/1.3 var(--display);text-decoration:none;transition:color .2s,transform .2s}
+.f-col a::after{content:"↗";font-size:12px;opacity:0;transform:translate(-4px,4px);transition:.2s;color:var(--orange)}
+.f-col a:hover{color:var(--orange);transform:translateX(3px)}
+.f-col a:hover::after{opacity:1;transform:none}
+.f-col a.int::after{content:"→"}
+.f-mark{margin:-6px 0 0;font:800 clamp(44px,13.5vw,176px)/.82 var(--display);letter-spacing:-.075em;text-align:center;white-space:nowrap;user-select:none;background:linear-gradient(180deg,var(--ink),transparent 88%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.13}
+.f-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font:500 12px/1.5 var(--mono)}
+.f-bar span b{color:var(--orange);font-weight:500}
+.f-top{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface-solid);color:var(--ink);font:800 13px/1 var(--display);cursor:pointer;transition:transform .22s,box-shadow .22s}
+.f-top svg{width:16px;height:16px;transition:transform .22s}
+.f-top:hover{transform:translateY(-3px);box-shadow:0 14px 28px var(--glow)}
+.f-top:hover svg{transform:translateY(-3px)}
 @media (max-width:860px){
+  .foot{width:min(calc(100% - 28px),1120px);border-radius:26px}
+.f-grid{grid-template-columns:1fr 1fr}
+.f-brand{grid-column:1/-1}
 main{width:min(calc(100% - 28px),1120px)}
 .hero{grid-template-columns:1fr;min-height:auto;padding:30px 0 20px}
 .photo{order:-1;max-width:230px;margin:28px 28px 20px;justify-self:start}
@@ -146,6 +184,8 @@ main{width:min(calc(100% - 28px),1120px)}
 .journey-grid{grid-template-columns:1fr;gap:20px}
 .toolbox{position:static}}
 @media (max-width:620px){
+.f-grid{grid-template-columns:1fr;gap:26px}
+.f-bar{justify-content:center;text-align:center}
 .bar{top:10px;width:calc(100% - 20px);height:54px;padding-left:14px}
 .bar nav a{display:none}
 .bar nav a[aria-current="page"]{display:block}
@@ -280,6 +320,55 @@ h1{font-size:clamp(50px,18vw,78px)}
     </div>
   </section>
 </main>
+<footer class="foot" aria-label="Site footer">
+  <div class="f-in">
+    <div class="f-cta">
+      <div>
+        <p class="f-status">Available for full-time roles</p>
+        <h2>Let’s build something <em>fast, clean &amp; tested.</em></h2>
+      </div>
+      <a class="btn" href="mailto:nswapnil97@gmail.com">Start a conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="#home">SN / 97</a>
+        <p>Full stack developer crafting reliable Laravel, PHP and React products. Five years, 11+ projects, zero shortcuts on testing.</p>
+      </div>
+      <nav class="f-col" aria-label="Footer navigation">
+        <h3>Explore</h3>
+        <ul>
+          <li><a class="int" href="#home">Home</a></li>
+          <li><a class="int" href="#work">Work</a></li>
+          <li><a class="int" href="#journey">Journey</a></li>
+          <li><a class="int" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="f-col">
+        <h3>Live projects</h3>
+        <ul>
+          <li><a href="https://www.jdroamt.org" target="_blank" rel="noopener">JDRO Amravati</a></li>
+          <li><a href="https://itdpkalamnuri.in" target="_blank" rel="noopener">ITDP Kalamnuri</a></li>
+          <li><a href="https://cottonking.com" target="_blank" rel="noopener">Cottonking</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Get in touch</h3>
+        <ul>
+          <li><a href="mailto:nswapnil97@gmail.com">nswapnil97@gmail.com</a></li>
+          <li><span style="color:var(--muted);font-size:14px">Remote · Pune · Hyderabad</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-mark" aria-hidden="true">SWAPNIL NAIK</div>
+
+    <div class="f-bar">
+      <span>© <b id="yr">2026</b> Swapnil Naik. Built with care &amp; a lot of coffee.</span>
+      <button class="f-top" id="toTop" type="button">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+  </div>
+</footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot preview"><img alt=""></div>
 <script>
 (function(){
